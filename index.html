@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novapixel Network</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0000;
+            background-image: 
+                radial-gradient(ellipse at 20% 50%, rgba(180, 0, 0, 0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(180, 0, 0, 0.2) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 100%, rgba(100, 0, 0, 0.4) 0%, transparent 50%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff0000, #ff4444, #ff0000);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .auth-buttons a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 10px 28px;
+            border: 2px solid rgba(255, 0, 0, 0.6);
+            border-radius: 50px;
+            transition: all 0.4s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-buttons a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,0,0,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .auth-buttons a:hover::before {
+            left: 100%;
+        }
+
+        .auth-buttons a:hover {
+            background: rgba(255, 0, 0, 0.2);
+            border-color: #ff0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .user-info {
+            color: #ff4444;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 10px 20px;
+            border: 2px solid rgba(255, 0, 0, 0.4);
+            border-radius: 50px;
+            background: rgba(255, 0, 0, 0.1);
+            display: none;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-info.show {
+            display: flex;
+        }
+
+        .logout-btn {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 0, 0.4);
+            color: #ff6666;
+            padding: 5px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 0, 0, 0.4);
+            border-color: #ff0000;
+        }
+
+        /* IP Section */
+        .ip-section {
+            text-align: center;
+            padding: 40px 0 25px;
+            position: relative;
+        }
+
+        .ip-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff0000, transparent);
+        }
+
+        .ip-section h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            text-shadow: 
+                0 0 20px rgba(255, 0, 0, 0.3),
+                0 0 60px rgba(255, 0, 0, 0.2),
+                0 0 100px rgba(255, 0, 0, 0.1);
+            background: linear-gradient(180deg, #ffffff 60%, #ff6666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .ip-section .sub-ip {
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 5px;
+            letter-spacing: 3px;
+        }
+
+        /* Gamemodes */
+        .gamemodes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px 30px;
+            padding: 35px 0 20px;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .gamemode-item {
+            padding: 8px 20px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gamemode-item:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .gamemode-item.online {
+            color: #66ff88;
+            text-shadow: 0 0 20px rgba(102, 255, 136, 0.3);
+        }
+
+        .gamemode-item.online::before {
+            content: "● ";
+            color: #66ff88;
+            font-size: 1.2rem;
+        }
+
+        .gamemode-item.building {
+            color: #ffcc44;
+            text-shadow: 0 0 20px rgba(255, 204, 68, 0.3);
+        }
+
+        .gamemode-item.building::before {
+            content: "● ";
+            color: #ffcc44;
+            font-size: 1.2rem;
+        }
+
+        /* Gamemode Descriptions */
+        .gamemode-descriptions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            padding: 20px 0 40px;
+        }
+
+        .gm-desc-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 0, 0, 0.15);
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.4s;
+        }
+
+        .gm-desc-card:hover {
+            border-color: rgba(255, 0, 0, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(255, 0, 0, 0.1);
+        }
+
+        .gm-desc-card .gm-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ff4444;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .gm-desc-card .gm-title .status-badge {
+            font-size: 0.7rem;
+            padding: 3px 12px;
+            border-radius: 30px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gm-desc-card .gm-title .status-badge.online {
+            background: rgba(102, 255, 136, 0.2);
+            color: #66ff88;
+            border: 1px solid rgba(102, 255, 136, 0.3);
+        }
+
+        .gm-desc-card .gm-title .status-badge.building {
+            background: rgba(255, 204, 68, 0.2);
+            color: #ffcc44;
+            border: 1px solid rgba(255, 204, 68, 0.3);
+        }
+
+        .gm-desc-card .gm-desc {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .gm-desc-card .gm-desc ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 8px;
+        }
+
+        .gm-desc-card .gm-desc ul li {
+            padding: 3px 0;
+            padding-right: 20px;
+            position: relative;
+        }
+
+        .gm-desc-card .gm-desc ul li::before {
+            content: "▸";
+            position: absolute;
+            right: 0;
+            color: #ff4444;
+        }
+
+        /* Ranks */
+        .ranks-section {
+            padding: 50px 0 30px;
+            text-align: center;
+        }
+
+        .ranks-header {
+            margin-bottom: 40px;
+        }
+
+        .ranks-header .soon-main {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            background: linear-gradient(135deg, #ff0000, #ff6666, #ff0000);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        .ranks-header .coming-sub {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
+
+        .ranks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .rank-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 0, 0, 0.05));
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            border-radius: 20px;
+            padding: 30px 20px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .rank-card.editable {
+            cursor: pointer;
+        }
+
+        .rank-card.editable:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.2);
+        }
+
+        .rank-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,0,0,0.1), transparent 70%);
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .rank-card:hover::before {
+            opacity: 1;
+        }
+
+        .rank-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 0, 0, 0.6);
+            box-shadow: 0 20px 60px rgba(255, 0, 0, 0.2);
+        }
+
+        .rank-card .rank-number {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .rank-card .rank-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin: 10px 0 5px;
+            color: #ffffff;
+        }
+
+        .rank-card .rank-name.nova-plus {
+            background: linear-gradient(135deg, #ff0000, #ff3333);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.7rem;
+        }
+
+        .rank-card .rank-feature {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 1px;
+            margin: 3px 0;
+        }
+
+        .rank-card .rank-price {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #ff6666;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .rank-card .rank-glow {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 40px;
+            background: radial-gradient(ellipse, rgba(255,0,0,0.2), transparent 70%);
+            filter: blur(20px);
+        }
+
+        .rank-card .edit-hint {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.3);
+            margin-top: 8px;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .rank-card.editable:hover .edit-hint {
+            opacity: 1;
+        }
+
+        /* Staff Apply */
+        .staff-apply {
+            text-align: center;
+            padding: 50px 0 30px;
+        }
+
+        .staff-apply button {
+            background: transparent;
+            border: 2px solid rgba(255, 0, 0, 0.5);
+            color: #ffffff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 16px 50px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.4s;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .staff-apply button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,0,0,0.2), transparent);
+            transition: 0.6s;
+        }
+
+        .staff-apply button:hover::after {
+            left: 100%;
+        }
+
+        .staff-apply button:hover {
+            border-color: #ff0000;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Ticket Button */
+        .ticket-circle {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(255, 0, 0, 0.4);
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        .ticket-circle:hover {
+            transform: scale(1.15) rotate(-10deg);
+            box-shadow: 0 15px 60px rgba(255, 0, 0, 0.6);
+        }
+
+        .ticket-circle:active {
+            transform: scale(0.9);
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: linear-gradient(145deg, #1a0000, #0a0000);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 30px;
+            padding: 45px 40px;
+            max-width: 500px;
+            width: 100%;
+            color: #ffffff;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(255,0,0,0.05), transparent 60%);
+            pointer-events: none;
+        }
+
+        .modal-box h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+
+        .modal-box input,
+        .modal-box textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: 0.3s;
+        }
+
+        .modal-box input:focus,
+        .modal-box textarea:focus {
+            outline: none;
+            border-color: #ff0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .modal-box input::placeholder,
+        .modal-box textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .modal-box .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal-box button {
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.4s;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .modal-box .btn-primary {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: #ffffff;
+            box-shadow: 0 5px 25px rgba(255, 0, 0, 0.3);
+        }
+
+        .modal-box .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(255, 0, 0, 0.5);
+        }
+
+        .modal-box .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-box .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-box .btn-danger {
+            background: linear-gradient(135deg, #ff3333, #990000);
+            color: #ffffff;
+        }
+
+        .modal-box .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(255, 0, 0, 0.4);
+        }
+
+        .modal-box .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 5px;
+        }
+
+        .modal-box .close-btn:hover {
+            color: #ffffff;
+            transform: rotate(90deg);
+        }
+
+        .ticket-list {
+            margin: 15px 0;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .ticket-list::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .ticket-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .ticket-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 0, 0, 0.4);
+            border-radius: 10px;
+        }
+
+        .ticket-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 16px;
+            border-radius: 15px;
+            margin: 8px 0;
+            border-right: 3px solid rgba(255, 0, 0, 0.4);
+            transition: 0.3s;
+        }
+
+        .ticket-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .ticket-item .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .ticket-item .ticket-header strong {
+            font-size: 1rem;
+        }
+
+        .ticket-item .ticket-header small {
+            opacity: 0.5;
+            font-size: 0.8rem;
+        }
+
+        .ticket-item .ticket-reply {
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            border-left: 2px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .ticket-item .ticket-actions {
+            margin-top: 8px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ticket-item .ticket-actions button {
+            padding: 4px 16px;
+            font-size: 0.8rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .error-message {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .error-message .error-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-10 { margin-top: 10px; }
+        .mt-20 { margin-top: 20px; }
+        .mb-10 { margin-bottom: 10px; }
+        .w-full { width: 100%; }
+        .gap-10 { gap: 10px; }
+        .flex { display: flex; }
+        .flex-center { justify-content: center; align-items: center; }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .auth-buttons a {
+                padding: 8px 20px;
+                font-size: 0.8rem;
+            }
+
+            .ip-section h1 {
+                font-size: 2.8rem;
+                letter-spacing: 2px;
+            }
+
+            .gamemodes {
+                gap: 12px 16px;
+                font-size: 0.9rem;
+            }
+
+            .gamemode-item {
+                padding: 6px 14px;
+            }
+
+            .gamemode-descriptions {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .ranks-header .soon-main {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+            }
+
+            .ranks-grid {
+                grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+                gap: 15px;
+            }
+
+            .rank-card {
+                padding: 20px 15px;
+            }
+
+            .rank-card .rank-name {
+                font-size: 1.2rem;
+            }
+
+            .modal-box {
+                padding: 30px 20px;
+            }
+
+            .modal-box h2 {
+                font-size: 1.5rem;
+            }
+
+            .ticket-circle {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .staff-apply button {
+                padding: 14px 30px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .ip-section h1 {
+                font-size: 2rem;
+                letter-spacing: 1px;
+            }
+
+            .gamemodes {
+                gap: 8px 12px;
+                font-size: 0.8rem;
+            }
+
+            .gamemode-item {
+                padding: 4px 10px;
+            }
+
+            .ranks-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .rank-card {
+                padding: 15px 10px;
+            }
+
+            .rank-card .rank-name {
+                font-size: 1rem;
+            }
+
+            .modal-box {
+                padding: 20px 15px;
+            }
+
+            .auth-buttons {
+                gap: 8px;
+            }
+
+            .auth-buttons a {
+                padding: 6px 14px;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">✦ NOVAPIXEL</div>
+        <div class="header-right">
+            <div class="auth-buttons" id="authButtons">
+                <a href="#" onclick="showLogin()">Sign In</a>
+                <a href="#" onclick="showRegister()">Sign Up</a>
+            </div>
+            <div class="user-info" id="userInfo">
+                <i class="fas fa-user"></i>
+                <span id="usernameDisplay"></span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IP -->
+    <div class="ip-section">
+        <h1>Play.novapixel.ir</h1>
+        <div class="sub-ip">✦ CONNECT NOW ✦</div>
+    </div>
+
+    <!-- Gamemodes -->
+    <div class="gamemodes">
+        <span class="gamemode-item online">SMP</span>
+        <span class="gamemode-item building">BedWars</span>
+        <span class="gamemode-item building">Practice</span>
+        <span class="gamemode-item online">Survival Custom</span>
+        <span class="gamemode-item online">SkyMine</span>
+        <span class="gamemode-item building">Practice Bridge</span>
+    </div>
+
+    <!-- Gamemode Descriptions -->
+    <div class="gamemode-descriptions">
+        <div class="gm-desc-card">
+            <div class="gm-title">
+                <span>SMP</span>
+                <span class="status-badge online">● Online</span>
+            </div>
+            <div class="gm-desc">
+                تجربه‌ای کلاسیک و اصیل از ماینکرافت با جامعه‌ای صمیمی و فعال. در این حالت، شما به دنیایی بی‌نهایت وارد می‌شوید که در آن می‌توانید:
+                <ul>
+                    <li>با دوستان خود یک شهر یا امپراتوری بسازید</li>
+                    <li>به معدن‌کاوی در اعماق زمین بپردازید و الماس‌ها را کشف کنید</li>
+                    <li>با ماب‌های خطرناک مبارزه کنید و از قلمرو خود دفاع کنید</li>
+                    <li>فارم‌های اتوماتیک برای منابع بی‌نهایت طراحی کنید</li>
+                    <li>در ایونت‌های هفتگی و مسابقات شرکت کنید</li>
+                    <li>با پلاگین‌های خاص، تجربه‌ای منحصربه‌فرد داشته باشید</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="gm-desc-card">
+            <div class="gm-title">
+                <span>BedWars</span>
+                <span class="status-badge building">● In Development</span>
+            </div>
+            <div class="gm-desc">
+                یکی از محبوب‌ترین حالت‌های ماینکرافت که تیم‌ها در آن به رقابت می‌پردازند. هدف اصلی، نابود کردن تخت خواب حریف است:
+                <ul>
+                    <li>از تخت خواب خود در برابر حملات دفاع کنید</li>
+                    <li>منابع جمع‌آوری کنید و تجهیزات خود را ارتقا دهید</li>
+                    <li>با تیم خود هماهنگ شوید و استراتژی‌های تهاجمی طراحی کنید</li>
+                    <li>از پل‌سازی سریع برای حمله به جزایر حریف استفاده کنید</li>
+                    <li>با رنک‌های خاص، به آیتم‌های انحصاری دسترسی پیدا کنید</li>
+                    <li>در لیگ‌های رقابتی شرکت کنید و به صدر جدول برسید</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="gm-desc-card">
+            <div class="gm-title">
+                <span>Practice</span>
+                <span class="status-badge building">● In Development</span>
+            </div>
+            <div class="gm-desc">
+                محیطی ایده‌آل برای تمرین و بهبود مهارت‌های PvP و سایر تکنیک‌های ماینکرافت. ویژگی‌های این بخش:
+                <ul>
+                    <li>تمرین کریستال PvP با تکنیک‌های پیشرفته</li>
+                    <li>مبارزات ۱v۱ و ۲v۲ برای سنجش قدرت شما</li>
+                    <li>تمرین باورهای مختلف مانند Axe PvP و Sword PvP</li>
+                    <li>سیستم رنکینگ برای ردیابی پیشرفت شما</li>
+                    <li>تمرین کومبو و تایمینگ حمله با تکنیک‌های حرفه‌ای</li>
+                    <li>مبارزه با بازیکنان از سراسر جهان و یادگیری از بهترین‌ها</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="gm-desc-card">
+            <div class="gm-title">
+                <span>Survival Custom</span>
+                <span class="status-badge online">● Online</span>
+            </div>
+            <div class="gm-desc">
+                یک تجربه بقای کاملاً سفارشی‌شده با المان‌های منحصربه‌فرد که آن را از بقیه متمایز می‌کند:
+                <ul>
+                    <li>دنیای تولیدشده با بذرهای خاص و ساختارهای جدید</li>
+                    <li>سیستم پیشرفت با مهارت‌های قابل ارتقا و درخت تکنولوژی</li>
+                    <li>ماب‌های جدید و باس‌فایت‌های چالش‌برانگیز</li>
+                    <li>آیتم‌ها و کرافت‌های اختصاصی که در جای دیگر نیست</li>
+                    <li>کوئست‌های روزانه و هفتگی برای دریافت پاداش</li>
+                    <li>جامعه‌ای فعال با اقتصادی پویا و بازار آزاد</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="gm-desc-card">
+            <div class="gm-title">
+                <span>SkyMine</span>
+                <span class="status-badge online">● Online</span>
+            </div>
+            <div class="gm-desc">
+                ترکیبی از SkyBlock و معدن‌کاوی که در آن روی جزیره‌ای کوچک شروع می‌کنید و باید آن را گسترش دهید:
+                <ul>
+                    <li>با یک جزیره کوچک شروع کنید و آن را به قلمرویی وسیع تبدیل کنید</li>
+                    <li>معدن‌کاوی در لایه‌های مختلف برای یافتن منابع نادر</li>
+                    <li>ساخت ماشین‌های اتوماتیک برای استخراج بی‌نهایت</li>
+                    <li>تجارت با دیگر بازیکنان برای پیشرفت سریع‌تر</li>
+                    <li>چالش‌های روزانه برای کسب جوایز ویژه</li>
+                    <li>رقابت با دیگران برای داشتن بزرگ‌ترین و بهترین جزیره</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="gm-desc-card">
+            <div class="gm-title">
+                <span>Practice Bridge</span>
+                <span class="status-badge building">● In Development</span>
+            </div>
+            <div class="gm-desc">
+                تمرین تخصصی پل‌سازی و تکنیک‌های سریع حرکت در ماینکرافت که مهارت شما را به سطح بعدی می‌برد:
+                <ul>
+                    <li>تمرین تکنیک‌های مختلف پل‌سازی مانند Speed Bridge و God Bridge</li>
+                    <li>رقابت در مسابقات پل‌سازی با زمان محدود</li>
+                    <li>یادگیری تکنیک‌های حرفه‌ای برای حرکت سریع‌تر</li>
+                    <li>تمرین در محیط‌های مختلف با چالش‌های متنوع</li>
+                    <li>سیستم امتیازدهی برای بررسی پیشرفت شما</li>
+                    <li>رقابت با بهترین پل‌سازهای جهان و ثبت رکورد</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ranks -->
+    <div class="ranks-section">
+        <div class="ranks-header">
+            <div class="soon-main">SOON</div>
+            <div class="coming-sub" id="globalComingSub">Coming soon</div>
+        </div>
+
+        <div class="ranks-grid" id="ranksGrid">
+            <!-- Ranks will be rendered by JS -->
+        </div>
+    </div>
+
+    <!-- Staff Apply -->
+    <div class="staff-apply">
+        <button onclick="showStaffMessage()">Staff Apply</button>
+    </div>
+
+</div>
+
+<!-- Ticket Button -->
+<button class="ticket-circle" onclick="handleTicketClick()">
+    <i class="fas fa-ticket-alt"></i>
+</button>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal">
+    <div class="modal-box">
+        <button class="close-btn" onclick="closeModal('loginModal')">✕</button>
+        <h2>Sign In</h2>
+        <input type="text" id="loginUser" placeholder="Username">
+        <input type="password" id="loginPass" placeholder="Password">
+        <div class="btn-group">
+            <button class="btn-primary" onclick="login()">Login</button>
+            <button class="btn-secondary" onclick="closeModal('loginModal')">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Register Modal -->
+<div id="registerModal" class="modal">
+    <div class="modal-box">
+        <button class="close-btn" onclick="closeModal('registerModal')">✕</button>
+        <h2>Sign Up</h2>
+        <input type="text" id="regUser" placeholder="Username">
+        <input type="email" id="regEmail" placeholder="Email">
+        <input type="password" id="regPass" placeholder="Password">
+        <input type="password" id="regPassConfirm" placeholder="Confirm Password">
+        <div class="btn-group">
+            <button class="btn-primary" onclick="register()">Register</button>
+            <button class="btn-secondary" onclick="closeModal('registerModal')">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Staff Modal -->
+<div id="staffModal" class="modal">
+    <div class="modal-box text-center">
+        <button class="close-btn" onclick="closeModal('staffModal')">✕</button>
+        <div style="font-size:4rem; margin:10px 0;">💔</div>
+        <h2 style="font-size:1.8rem; margin:15px 0;">فعلاً نیاز نداریم عزیزم</h2>
+        <p style="opacity:0.6; font-size:1.2rem;">:(</p>
+        <button class="btn-primary" onclick="closeModal('staffModal')" style="margin-top:25px;">باشه</button>
+    </div>
+</div>
+
+<!-- Ticket Modal -->
+<div id="ticketModal" class="modal">
+    <div class="modal-box" style="max-width:600px;">
+        <button class="close-btn" onclick="closeModal('ticketModal')">✕</button>
+        <h2 style="font-size:1.6rem;"><i class="fas fa-ticket-alt"></i> Tickets</h2>
+
+        <div id="ticketContent">
+            <p style="margin:10px 0 5px; font-weight:600; color:rgba(255,255,255,0.7);">Subject:</p>
+            <input type="text" id="ticketSubject" placeholder="Write your subject...">
+            <button class="btn-primary" onclick="createTicket()" style="margin:10px 0; width:100%;">Create Ticket</button>
+
+            <div id="ticketList" class="ticket-list"></div>
+        </div>
+
+        <div id="ownerPanel" class="hidden">
+            <hr style="border-color:rgba(255,0,0,0.2); margin:20px 0;">
+            <h3 style="font-size:1.2rem; color:#ff4444;"><i class="fas fa-crown"></i> Owner Panel</h3>
+            <div id="ownerTicketList" class="ticket-list"></div>
+            <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+                <input type="text" id="replyInput" placeholder="Reply to ticket..." style="flex:1; min-width:150px;">
+                <button class="btn-primary" onclick="replyTicket()" style="padding:12px 25px;">Reply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Rank Modal -->
+<div id="editRankModal" class="modal">
+    <div class="modal-box">
+        <button class="close-btn" onclick="closeModal('editRankModal')">✕</button>
+        <h2 style="font-size:1.5rem;">✏️ Edit Rank</h2>
+        <div id="editRankName" style="font-size:1.2rem; font-weight:700; color:#ff4444; text-align:center; margin-bottom:15px;"></div>
+        <input type="text" id="editFeature" placeholder="Feature (e.g. Coming soon)">
+        <input type="text" id="editPrice" placeholder="Price (e.g. $10.99)">
+        <div class="btn-group">
+            <button class="btn-primary" onclick="saveRankEdit()">Save</button>
+            <button class="btn-secondary" onclick="closeModal('editRankModal')">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Error Modal -->
+<div id="errorModal" class="modal">
+    <div class="modal-box text-center" style="max-width:400px;">
+        <button class="close-btn" onclick="closeModal('errorModal')">✕</button>
+        <div class="error-message">
+            <div class="error-icon" id="errorIcon">⚠️</div>
+            <div id="errorText">Error message here</div>
+        </div>
+        <button class="btn-primary" onclick="closeModal('errorModal')" style="margin-top:20px;">باشه</button>
+    </div>
+</div>
+
+<script>
+    // ===== RANKS DATA =====
+    const rankNames = ['Explorer', 'Pilot', 'Commander', 'NovaElite', 'Overlord', 'Nova+'];
+    let ranks = rankNames.map((name, index) => ({
+        id: index,
+        name: name,
+        feature: 'Coming soon',
+        price: '',
+        isNovaPlus: name === 'Nova+'
+    }));
+
+    let editingRankId = null;
+
+    // ===== ACCOUNTS =====
+    let users = {
+        owner: { password: 'ownernovapass', isOwner: true }
+    };
+
+    let loggedInUser = null;
+    let tickets = [];
+    let ticketIdCounter = 1;
+
+    // ===== REGISTER =====
+    function register() {
+        const username = document.getElementById('regUser').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const password = document.getElementById('regPass').value;
+        const confirm = document.getElementById('regPassConfirm').value;
+
+        if (!username || !email || !password || !confirm) {
+            showError('✏️', 'Please fill in all fields.');
+            return;
+        }
+
+        if (password !== confirm) {
+            showError('🔒', 'Passwords do not match.');
+            return;
+        }
+
+        if (password.length < 4) {
+            showError('🔒', 'Password must be at least 4 characters.');
+            return;
+        }
+
+        if (users[username]) {
+            showError('⚠️', 'Username already exists. Please choose another.');
+            return;
+        }
+
+        users[username] = { password: password, isOwner: false, email: email };
+        showError('✅', 'Registration successful! You can now login.');
+        closeModal('registerModal');
+        
+        // Clear fields
+        document.getElementById('regUser').value = '';
+        document.getElementById('regEmail').value = '';
+        document.getElementById('regPass').value = '';
+        document.getElementById('regPassConfirm').value = '';
+    }
+
+    // ===== RENDER RANKS =====
+    function renderRanks() {
+        const grid = document.getElementById('ranksGrid');
+        grid.innerHTML = ranks.map(rank => `
+            <div class="rank-card ${loggedInUser === 'owner' ? 'editable' : ''}" 
+                 onclick="${loggedInUser === 'owner' ? `openEditRank(${rank.id})` : ''}">
+                <div class="rank-number">#${String(rank.id + 1).padStart(2, '0')}</div>
+                <div class="rank-name ${rank.isNovaPlus ? 'nova-plus' : ''}">${rank.name}</div>
+                <div class="rank-feature">${rank.feature}</div>
+                ${rank.price ? `<div class="rank-price">${rank.price}</div>` : ''}
+                <div class="rank-glow"></div>
+                ${loggedInUser === 'owner' ? '<div class="edit-hint">✎ Click to edit</div>' : ''}
+            </div>
+        `).join('');
+    }
+
+    // ===== EDIT RANK =====
+    function openEditRank(id) {
+        if (loggedInUser !== 'owner') return;
+        editingRankId = id;
+        const rank = ranks.find(r => r.id === id);
+        if (!rank) return;
+        document.getElementById('editRankName').textContent = rank.name;
+        document.getElementById('editFeature').value = rank.feature;
+        document.getElementById('editPrice').value = rank.price || '';
+        document.getElementById('editRankModal').classList.add('active');
+    }
+
+    function saveRankEdit() {
+        const rank = ranks.find(r => r.id === editingRankId);
+        if (!rank) return;
+        const feature = document.getElementById('editFeature').value.trim();
+        const price = document.getElementById('editPrice').value.trim();
+        if (feature) rank.feature = feature;
+        rank.price = price;
+        closeModal('editRankModal');
+        renderRanks();
+    }
+
+    // ===== AUTH =====
+    function updateAuthUI() {
+        const authBtns = document.getElementById('authButtons');
+        const userInfo = document.getElementById('userInfo');
+        const usernameDisplay = document.getElementById('usernameDisplay');
+
+        if (loggedInUser) {
+            authBtns.style.display = 'none';
+            userInfo.classList.add('show');
+            usernameDisplay.textContent = loggedInUser;
+            renderRanks();
+            if (loggedInUser === 'owner') {
+                document.getElementById('ownerPanel').classList.remove('hidden');
+            }
+        } else {
+            authBtns.style.display = 'flex';
+            userInfo.classList.remove('show');
+            renderRanks();
+        }
+    }
+
+    function showLogin() {
+        if (loggedInUser) return;
+        document.getElementById('loginModal').classList.add('active');
+    }
+
+    function showRegister() {
+        if (loggedInUser) return;
+        document.getElementById('registerModal').classList.add('active');
+    }
+
+    function showStaffMessage() {
+        document.getElementById('staffModal').classList.add('active');
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('active');
+    }
+
+    function login() {
+        const user = document.getElementById('loginUser').value.trim();
+        const pass = document.getElementById('loginPass').value.trim();
+
+        if (users[user] && users[user].password === pass) {
+            loggedInUser = user;
+            closeModal('loginModal');
+            updateAuthUI();
+            updateTicketUI();
+            document.getElementById('loginUser').value = '';
+            document.getElementById('loginPass').value = '';
+        } else {
+            showError('❌', 'Invalid username or password.');
+        }
+    }
+
+    function logout() {
+        loggedInUser = null;
+        updateAuthUI();
+        document.getElementById('ownerPanel').classList.add('hidden');
+    }
+
+    // ===== CUSTOM ERROR =====
+    function showError(icon, text) {
+        document.getElementById('errorIcon').textContent = icon || '⚠️';
+        document.getElementById('errorText').textContent = text || 'An error occurred.';
+        document.getElementById('errorModal').classList.add('active');
+    }
+
+    // ===== TICKETS =====
+    function handleTicketClick() {
+        if (!loggedInUser) {
+            showError('🔒', 'Please Sign In first to access tickets.');
+            return;
+        }
+        document.getElementById('ticketModal').classList.add('active');
+        updateTicketUI();
+    }
+
+    function createTicket() {
+        const subject = document.getElementById('ticketSubject').value.trim();
+        if (!subject) {
+            showError('✏️', 'Please write a subject for your ticket.');
+            return;
+        }
+        tickets.push({
+            id: ticketIdCounter++,
+            user: loggedInUser,
+            subject: subject,
+            replies: [],
+            status: 'Open'
+        });
+        document.getElementById('ticketSubject').value = '';
+        updateTicketUI();
+    }
+
+    function updateTicketUI() {
+        const list = document.getElementById('ticketList');
+        const userTickets = tickets.filter(t => t.user === loggedInUser);
+        list.innerHTML = userTickets.length === 0 ?
+            '<p style="opacity:0.4; text-align:center; padding:20px 0;">No tickets yet.</p>' :
+            userTickets.map(t => `
+                <div class="ticket-item">
+                    <div class="ticket-header">
+                        <strong>#${t.id} - ${t.subject}</strong>
+                        <small>${t.status}</small>
+                    </div>
+                    ${t.replies.map(r => `<div class="ticket-reply">👤 ${r.author}: ${r.text}</div>`).join('')}
+                </div>
+            `).join('');
+
+        const ownerList = document.getElementById('ownerTicketList');
+        if (loggedInUser === 'owner') {
+            document.getElementById('ownerPanel').classList.remove('hidden');
+            ownerList.innerHTML = tickets.length === 0 ?
+                '<p style="opacity:0.4; text-align:center; padding:20px 0;">No tickets submitted.</p>' :
+                tickets.map(t => `
+                    <div class="ticket-item">
+                        <div class="ticket-header">
+                            <strong>#${t.id} - ${t.subject}</strong>
+                            <small>by ${t.user} | ${t.status}</small>
+                        </div>
+                        <div class="ticket-actions">
+                            <button class="btn-danger" onclick="deleteTicket(${t.id})">Delete</button>
+                        </div>
+                        ${t.replies.map(r => `<div class="ticket-reply">👤 ${r.author}: ${r.text}</div>`).join('')}
+                    </div>
+                `).join('');
+        }
+    }
+
+    function deleteTicket(id) {
+        if (loggedInUser !== 'owner') return;
+        if (confirm('Delete ticket #' + id + '?')) {
+            tickets = tickets.filter(t => t.id !== id);
+            updateTicketUI();
+        }
+    }
+
+    function replyTicket() {
+        if (loggedInUser !== 'owner') return;
+        const input = document.getElementById('replyInput');
+        const text = input.value.trim();
+        if (!text) {
+            showError('✏️', 'Please write a reply.');
+            return;
+        }
+        if (tickets.length === 0) {
+            showError('📭', 'No tickets to reply to.');
+            return;
+        }
+        const last = tickets[tickets.length - 1];
+        last.replies.push({ author: 'Owner', text: text });
+        input.value = '';
+        updateTicketUI();
+    }
+
+    // ===== CLOSE MODALS ON BACKDROP =====
+    document.querySelectorAll('.modal').forEach(m => {
+        m.addEventListener('click', function(e) {
+            if (e.target === this) this.classList.remove('active');
+        });
+    });
+
+    // ===== INIT =====
+    renderRanks();
+    updateAuthUI();
+    console.log('👑 Owner: owner / ownernovapass');
+    console.log('💡 Click on ranks when logged in as owner to edit!');
+</script>
+
+</body>
+</html>
